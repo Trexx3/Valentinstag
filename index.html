@@ -1,0 +1,144 @@
+﻿<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Valentinsfrage 💘</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #ffb6c1, #e6b3ff);
+      font-family: Arial, sans-serif;
+      overflow: hidden;
+    }
+
+    .container {
+      text-align: center;
+      background: rgba(255, 255, 255, 0.85);
+      padding: 40px 30px;
+      border-radius: 20px;
+      max-width: 90%;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      position: relative;
+    }
+
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 30px;
+    }
+
+    .buttons {
+      position: relative;
+      width: 260px;
+      height: 120px;
+      margin: 0 auto;
+    }
+
+    button {
+      padding: 15px 30px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 1.2rem;
+      position: absolute;
+    }
+
+    #ja {
+      background-color: #4CAF50;
+      color: white;
+      top: 40px;
+      left: 20px;
+    }
+
+    #ja:hover {
+      transform: scale(1.1);
+    }
+
+    #nein {
+      background-color: #ccc;
+      font-size: 1rem;
+      top: 40px;
+      left: 140px;
+    }
+
+    /* Konfetti */
+    .confetti {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      top: -10px;
+      animation: fall 3s linear forwards;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <h1 id="frage">Willst du mein Valentinsdate sein? 💖</h1>
+
+    <div class="buttons">
+      <button id="ja">Ja 💚</button>
+      <button id="nein">Nein</button>
+    </div>
+  </div>
+
+  <script>
+    const neinBtn = document.getElementById("nein");
+    const jaBtn = document.getElementById("ja");
+    const frage = document.getElementById("frage");
+
+    // Nein springt über ganzen Bildschirm
+    function moveNein() {
+      const x = Math.random() * (window.innerWidth - neinBtn.offsetWidth);
+      const y = Math.random() * (window.innerHeight - neinBtn.offsetHeight);
+      neinBtn.style.left = x + "px";
+      neinBtn.style.top = y + "px";
+    }
+
+    // Desktop
+    neinBtn.addEventListener("mouseenter", moveNein);
+
+    // Mobile: touch
+    neinBtn.addEventListener("touchstart", (e) => {
+      e.preventDefault();
+      moveNein();
+    });
+
+    // Ja → Text + Konfetti
+    jaBtn.addEventListener("click", () => {
+      frage.innerText = "Ich freu mich so!!! 🥰💖";
+      createConfetti();
+    });
+
+    function createConfetti() {
+      for (let i = 0; i < 80; i++) {
+        const confetti = document.createElement("div");
+        confetti.classList.add("confetti");
+
+        confetti.style.left = Math.random() * 100 + "vw";
+        confetti.style.backgroundColor =
+          `hsl(${Math.random() * 360}, 100%, 60%)`;
+        confetti.style.animationDuration =
+          2 + Math.random() * 2 + "s";
+
+        document.body.appendChild(confetti);
+        setTimeout(() => confetti.remove(), 4000);
+      }
+    }
+  </script>
+
+</body>
+</html>
